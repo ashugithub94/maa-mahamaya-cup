@@ -94,3 +94,22 @@ lib/                 Validation, storage, auth, and tournament settings
 supabase/schema.sql  Database and storage policies
 public/              Tournament branding assets
 ~~~
+
+
+## Delivery notes
+
+### Workflow and design choices
+
+The registration flow collects player details and supporting images, then gives organizers a single place to review submissions and export a CSV. The public form is designed for phones, where players can crop a profile photo before submitting it.
+
+- **Form validation:** React Hook Form manages the steps and Zod defines the input rules. The server also validates submissions before recording them.
+- **Image handling:** Browser compression reduces the size of uploads. The tradeoff is extra processing on the player’s device.
+- **Data layer:** Supabase provides Postgres and file storage, keeping the deployment small for a community tournament. Local use requires a configured Supabase project and the included schema.
+- **Operations:** The organizer dashboard supports review decisions and CSV export. A larger rollout would benefit from automated checks and monitoring of failed submissions.
+
+### Explore the implementation
+
+- [Registration wizard](./components/RegistrationWizard.tsx)
+- [Registration route](./app/api/register/route.ts)
+- [Organizer dashboard](./components/AdminDashboard.tsx)
+- [Database schema](./supabase/schema.sql)
